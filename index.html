@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AIDrophonics Dashboard</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-AZXlG7kBvN1d6C8p5k1gRtFqUbW0gX8+09LhbF2n9nIROguWHvJsHehzs1biP7K4"
+      crossorigin="anonymous"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.11.4/font/bootstrap-icons.min.css"
+      integrity="sha512-1arJ5AExdNWEEe3G209Xs2s87oD5KUKxRv9XK/5tWChaPBzv9vOj8KkvkdtIDhXgQ7dN+frpQijnLzGtJ5V3qQ=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="dashboard-page">
+    <div class="dashboard-shell d-flex min-vh-100">
+      <aside class="sidebar bg-dark text-white d-flex flex-column">
+        <div class="brand px-4 py-5">
+          <div class="brand-icon mb-3">
+            <i class="bi bi-droplet-fill"></i>
+          </div>
+          <h1 class="h5 mb-1">AIDrophonics</h1>
+          <p class="text-secondary small">Admin Console</p>
+        </div>
+
+        <nav class="nav flex-column px-3 mb-auto">
+          <a class="nav-link active" href="#"><i class="bi bi-house-fill me-2"></i>Overview</a>
+          <a class="nav-link" href="#live-monitoring"><i class="bi bi-bars-progress me-2"></i>Monitoring</a>
+          <a class="nav-link" href="#disease-detection"><i class="bi bi-bug-fill me-2"></i>Detections</a>
+          <a class="nav-link" href="#reports"><i class="bi bi-file-earmark-text me-2"></i>Reports</a>
+          <a class="nav-link" href="#settings"><i class="bi bi-gear-fill me-2"></i>Settings</a>
+        </nav>
+
+        <div class="sidebar-footer p-4 text-secondary small">
+          <div class="user-info mb-3">
+            <div id="userDisplayName" class="text-white fw-semibold">Loading...</div>
+            <div id="userDisplayEmail" class="text-secondary small">Admin</div>
+          </div>
+          <button id="logoutBtnSidebar" class="btn btn-sm btn-logout-sidebar w-100">
+            <i class="bi bi-box-arrow-right me-2"></i>Logout
+          </button>
+        </div>
+      </aside>
+
+      <main class="content flex-grow-1 bg-light py-4 px-4">
+        <header class="d-flex flex-column flex-md-row align-items-start align-items-md-center justify-content-between mb-4 gap-3">
+          <div>
+
+            <div class="small text-success mb-2">Live · synced 2s ago</div>
+            <h2 class="fw-bold mb-1">Greenhouse Overview</h2>
+            <div class="text-muted">Bay 3 · Hydroponic System A · 4 active zones</div>
+          </div>
+          <div class="d-flex flex-column flex-sm-row gap-2 align-items-stretch align-items-sm-center">
+            <div class="search-field d-flex align-items-center">
+              <i class="bi bi-search"></i>
+              <input type="search" placeholder="Search detections, crops, sensors" />
+            </div>
+            <div class="d-flex gap-2 align-items-center">
+              <button class="btn icon-btn btn-light" aria-label="Notifications"><i class="bi bi-bell"></i></button>
+              <button class="btn icon-btn btn-light" aria-label="Theme"><i class="bi bi-sun"></i></button>
+            </div>
+          </div>
+        </header>
+
+        <section class="row g-4 mb-4">
+          <div class="col-xl-8">
+            <div class="card overview-card p-4 h-100">
+              <div class="d-flex align-items-center justify-content-between mb-4">
+                <div>
+                  <div class="text-uppercase text-muted small">Crop Health Index</div>
+                  <h1 class="display-5 fw-bold mb-0">94<span class="text-muted fs-5">/100</span></h1>
+                  <div class="text-success small mt-2">Excellent · +3 pts vs last week</div>
+                </div>
+                <div class="overview-stat text-end">
+                  <div class="h4 mb-1">218</div>
+                  <div class="text-muted small">Active Crops</div>
+                </div>
+              </div>
+
+              <div class="row g-3">
+                <div class="col-sm-4">
+                  <div class="stat-card p-3">
+                    <div class="stat-title">Active Crops</div>
+                    <div class="stat-number">218</div>
+                  </div>
+                </div>
+                <div class="col-sm-4">
+                  <div class="stat-card p-3">
+                    <div class="stat-title">Detections (24h)</div>
+                    <div class="stat-number">3</div>
+                  </div>
+                </div>
+                <div class="col-sm-4">
+                  <div class="stat-card p-3">
+                    <div class="stat-title">Auto Doses</div>
+                    <div class="stat-number">14</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-xl-4">
+            <div class="card alert-card p-4 h-100">
+              <div class="d-flex align-items-center justify-content-between mb-3">
+                <h3 class="h6 mb-0">Active Alerts</h3>
+                <span class="badge bg-success">Live</span>
+              </div>
+              <div class="alert-item mb-3">
+                <div class="alert-icon bg-danger text-white"><i class="bi bi-exclamation-triangle-fill"></i></div>
+                <div>
+                  <div class="fw-semibold">Downy Mildew · Bay 3</div>
+                  <div class="text-muted small">9:14 AM · Romaine Lettuce</div>
+                </div>
+              </div>
+              <div class="alert-item mb-3">
+                <div class="alert-icon bg-warning text-dark"><i class="bi bi-exclamation-diamond-fill"></i></div>
+                <div>
+                  <div class="fw-semibold">Humidity rising · Zone B</div>
+                  <div class="text-muted small">68% · ventilation engaged</div>
+                </div>
+              </div>
+              <div class="alert-item">
+                <div class="alert-icon bg-success text-white"><i class="bi bi-check-circle-fill"></i></div>
+                <div>
+                  <div class="fw-semibold">pH auto-corrected</div>
+                  <div class="text-muted small">5.4 → 6.1 in 12 min</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="live-monitoring" class="row g-4 mb-4">
+          <div class="col-12">
+            <div class="section-header d-flex align-items-center justify-content-between mb-3">
+              <div>
+                <h3 class="mb-1">Live Sensor Readings</h3>
+                <div class="text-muted">Polling every 5 seconds across all reservoirs</div>
+              </div>
+              <a href="#" class="text-success text-decoration-none">View monitoring <i class="bi bi-arrow-right"></i></a>
+            </div>
+          </div>
+          <div class="col-md-6 col-xl-3">
+            <div class="sensor-card p-4 h-100">
+              <div class="d-flex align-items-start justify-content-between mb-3">
+                <div>
+                  <div class="text-uppercase text-muted small">pH Level</div>
+                  <h4 class="fw-bold mb-1">6.2 <span class="text-muted fs-6">pH</span></h4>
+                </div>
+                <span class="badge bg-success align-self-start">Optimal</span>
+              </div>
+              <div class="progress rounded-pill mb-3" style="height: 10px;"><div class="progress-bar bg-success" role="progressbar" style="width: 62%"></div></div>
+              <div class="text-muted small">optimal 5.5–6.5</div>
+              <div class="text-muted small mt-3"><i class="bi bi-clock"></i> 0.08 vs 1h ago</div>
+            </div>
+          </div>
+          <div class="col-md-6 col-xl-3">
+            <div class="sensor-card p-4 h-100">
+              <div class="d-flex align-items-start justify-content-between mb-3">
+                <div>
+                  <div class="text-uppercase text-muted small">EC Conductivity</div>
+                  <h4 class="fw-bold mb-1">1.85 <span class="text-muted fs-6">mS/cm</span></h4>
+                </div>
+                <span class="badge bg-success align-self-start">Optimal</span>
+              </div>
+              <div class="progress rounded-pill mb-3" style="height: 10px;"><div class="progress-bar bg-success" role="progressbar" style="width: 62%"></div></div>
+              <div class="text-muted small">optimal 1.4–2.2</div>
+              <div class="text-muted small mt-3"><i class="bi bi-arrow-repeat"></i> 0.05 stable</div>
+            </div>
+          </div>
+          <div class="col-md-6 col-xl-3">
+            <div class="sensor-card p-4 h-100">
+              <div class="d-flex align-items-start justify-content-between mb-3">
+                <div>
+                  <div class="text-uppercase text-muted small">Water Temp</div>
+                  <h4 class="fw-bold mb-1">23.4 <span class="text-muted fs-6">°C</span></h4>
+                </div>
+                <span class="badge bg-success align-self-start">Optimal</span>
+              </div>
+              <div class="progress rounded-pill mb-3" style="height: 10px;"><div class="progress-bar bg-success" role="progressbar" style="width: 64%"></div></div>
+              <div class="text-muted small">optimal 20–26</div>
+              <div class="text-muted small mt-3"><i class="bi bi-thermometer-half"></i> 0.3°C last hour</div>
+            </div>
+          </div>
+          <div class="col-md-6 col-xl-3">
+            <div class="sensor-card p-4 h-100">
+              <div class="d-flex align-items-start justify-content-between mb-3">
+                <div>
+                  <div class="text-uppercase text-muted small">Humidity</div>
+                  <h4 class="fw-bold mb-1">68<span class="text-muted fs-6">%</span></h4>
+                </div>
+                <span class="badge bg-success align-self-start">Optimal</span>
+              </div>
+              <div class="progress rounded-pill mb-3" style="height: 10px;"><div class="progress-bar bg-success" role="progressbar" style="width: 68%"></div></div>
+              <div class="text-muted small">optimal 60–75</div>
+              <div class="text-muted small mt-3"><i class="bi bi-water"></i> 2% last hour</div>
+            </div>
+          </div>
+        </section>
+
+        <section class="row g-4 mb-4">
+          <div class="col-xl-8">
+            <div class="card trend-card p-4 h-100">
+              <div class="d-flex align-items-center justify-content-between mb-3">
+                <div>
+                  <h3 class="h6 mb-1">24-Hour Sensor Trends</h3>
+                  <div class="text-muted small">All four parameters, normalized</div>
+                </div>
+                <div class="btn-group btn-group-sm" role="group" aria-label="Trend range">
+                  <button type="button" class="btn btn-outline-secondary active">1H</button>
+                  <button type="button" class="btn btn-outline-secondary">24H</button>
+                  <button type="button" class="btn btn-outline-secondary">7D</button>
+                  <button type="button" class="btn btn-outline-secondary">30D</button>
+                </div>
+              </div>
+              <div class="trend-graph"></div>
+              <div class="d-flex gap-3 mt-4 text-muted small">
+                <span><span class="legend-dot bg-success"></span> pH</span>
+                <span><span class="legend-dot bg-info"></span> EC</span>
+                <span><span class="legend-dot bg-warning"></span> Temp</span>
+                <span><span class="legend-dot bg-purple"></span> Humidity</span>
+              </div>
+            </div>
+          </div>
+          <div class="col-xl-4">
+            <div class="card pump-card p-4 h-100">
+              <div class="d-flex align-items-center justify-content-between mb-3">
+                <div>
+                  <h3 class="h6 mb-1">Pump & Dosing Status</h3>
+                  <div class="text-muted small">5 pumps · automation engaged</div>
+                </div>
+                <span class="badge bg-primary">Live</span>
+              </div>
+              <div class="status-item">
+                <div class="status-badge bg-success"><i class="bi bi-power"></i></div>
+                <div>
+                  <div class="fw-semibold">Nutrient A Doser</div>
+                  <div class="text-muted small">2 min ago · 120 mL/min</div>
+                </div>
+              </div>
+              <div class="status-item">
+                <div class="status-badge bg-success"><i class="bi bi-power"></i></div>
+                <div>
+                  <div class="fw-semibold">Nutrient B Doser</div>
+                  <div class="text-muted small">2 min ago · Auto-balance with Pump A</div>
+                </div>
+              </div>
+              <div class="status-item">
+                <div class="status-badge bg-info"><i class="bi bi-droplet"></i></div>
+                <div>
+                  <div class="fw-semibold">pH Up Doser</div>
+                  <div class="text-muted small">47 min ago · pH dropped to 5.4</div>
+                </div>
+              </div>
+              <div class="status-item">
+                <div class="status-badge bg-secondary"><i class="bi bi-arrow-repeat"></i></div>
+                <div>
+                  <div class="fw-semibold">Main Circulation</div>
+                  <div class="text-muted small">Continuous · 8.4 L/min</div>
+                </div>
+              </div>
+              <div class="status-item">
+                <div class="status-badge bg-warning text-white"><i class="bi bi-exclamation-octagon"></i></div>
+                <div>
+                  <div class="fw-semibold">pH Down Doser</div>
+                  <div class="text-muted small">3h ago · Manual calibration</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="reports" class="row g-4 mb-4">
+          <div class="col-xl-6">
+            <div class="card report-card p-4 h-100">
+              <h3 class="h6 mb-3">Detection Report Builder</h3>
+              <p class="text-muted small">Select a date range and parameters to generate an exportable PDF or CSV.</p>
+              <div class="row g-3 mb-3">
+                <div class="col-6">
+                  <label class="form-label">From</label>
+                  <input type="date" class="form-control" value="2026-04-01" />
+                </div>
+                <div class="col-6">
+                  <label class="form-label">To</label>
+                  <input type="date" class="form-control" value="2026-04-27" />
+                </div>
+              </div>
+              <div class="form-check mb-2">
+                <input class="form-check-input" type="checkbox" checked id="report1" />
+                <label class="form-check-label" for="report1">Disease detection log</label>
+              </div>
+              <div class="form-check mb-2">
+                <input class="form-check-input" type="checkbox" checked id="report2" />
+                <label class="form-check-label" for="report2">Severity distribution</label>
+              </div>
+              <div class="form-check mb-2">
+                <input class="form-check-input" type="checkbox" checked id="report3" />
+                <label class="form-check-label" for="report3">Sensor anomaly events</label>
+              </div>
+              <div class="form-check mb-2">
+                <input class="form-check-input" type="checkbox" checked id="report4" />
+                <label class="form-check-label" for="report4">Pump activity log</label>
+              </div>
+              <div class="form-check mb-4">
+                <input class="form-check-input" type="checkbox" checked id="report5" />
+                <label class="form-check-label" for="report5">Recommended actions</label>
+              </div>
+              <div class="d-flex gap-2">
+                <button class="btn btn-success">Export PDF</button>
+                <button class="btn btn-outline-secondary">Export CSV</button>
+              </div>
+            </div>
+          </div>
+
+          <div id="settings" class="col-xl-6">
+            <div class="card settings-card p-4 h-100">
+              <h3 class="h6 mb-3">Settings</h3>
+              <p class="text-muted small">Configure thresholds, automation, devices, and access.</p>
+              <div class="row g-3 mb-4">
+                <div class="col-sm-6">
+                  <div class="threshold-card p-3">
+                    <div class="text-uppercase text-muted small mb-2">pH Level</div>
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                      <span>5.8</span>
+                      <span>6.5</span>
+                    </div>
+                    <div class="threshold-bar"></div>
+                  </div>
+                </div>
+                <div class="col-sm-6">
+                  <div class="threshold-card p-3">
+                    <div class="text-uppercase text-muted small mb-2">Electrical Conductivity</div>
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                      <span>1.4</span>
+                      <span>2.2</span>
+                    </div>
+                    <div class="threshold-bar"></div>
+                  </div>
+                </div>
+                <div class="col-sm-6">
+                  <div class="threshold-card p-3">
+                    <div class="text-uppercase text-muted small mb-2">Water Temperature</div>
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                      <span>18°C</span>
+                      <span>24°C</span>
+                    </div>
+                    <div class="threshold-bar"></div>
+                  </div>
+                </div>
+                <div class="col-sm-6">
+                  <div class="threshold-card p-3">
+                    <div class="text-uppercase text-muted small mb-2">Humidity</div>
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                      <span>55%</span>
+                      <span>75%</span>
+                    </div>
+                    <div class="threshold-bar"></div>
+                  </div>
+                </div>
+              </div>
+              <div class="automation-list">
+                <h4 class="h6 mb-3">Automation Rules</h4>
+                <div class="automation-item mb-3">
+                  <div class="fw-semibold">Auto pH balancing</div>
+                  <div class="text-muted small">Trigger pH-up / pH-down pumps when out of range</div>
+                </div>
+                <div class="automation-item mb-3">
+                  <div class="fw-semibold">Auto nutrient dosing</div>
+                  <div class="text-muted small">Top up A/B nutrient when EC drops below minimum</div>
+                </div>
+                <div class="automation-item mb-3">
+                  <div class="fw-semibold">Pump cooldown protection</div>
+                  <div class="text-muted small">Enforce 5-minute interval between dosing pulses</div>
+                </div>
+                <div class="automation-item mb-3">
+                  <div class="fw-semibold">Emergency shutoff</div>
+                  <div class="text-muted small">Cut all pumps if critical thresholds persist > 10 min</div>
+                </div>
+              </div>
+              <div class="mt-4 d-flex gap-2 flex-wrap">
+                <button class="btn btn-outline-secondary btn-sm">Discard</button>
+                <button class="btn btn-success btn-sm">Save changes</button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+      <div id="toast" class="toast-message toast-hidden" role="alert" aria-live="assertive" aria-atomic="true"></div>
+    </div>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>

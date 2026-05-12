@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AIDrophonics Login</title>
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.11.4/font/bootstrap-icons.min.css"
+      rel="stylesheet"
+      integrity="sha512-1arJ5AExdNWEEe3G209Xs2s87oD5KUKxRv9XK/5tWChaPBzv9vOj8KkvkdtIDhXgQ7dN+frpQijnLzGtJ5V3qQ=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="login-page">
+    <div class="login-shell">
+      <div class="login-card">
+        <div class="login-brand">
+          <svg width="46" height="46" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+            <path d="M32 2C20 17 10 29 10 42c0 14 11 22 22 22s22-8 22-22C54 29 44 17 32 2Z" fill="#198754"/>
+            <path d="M32 14C26 22 22 30 22 38c0 11 9 15 10 15s10-4 10-15c0-8-4-16-10-24Z" fill="#ffffff" opacity="0.92"/>
+          </svg>
+        </div>
+        <h1>Welcome back</h1>
+        <p class="text-muted">Sign in to access your AIDrophonics dashboard.</p>
+
+        <form id="loginForm" autocomplete="off">
+          <div class="form-group">
+            <label for="loginEmail">Email</label>
+            <input id="loginEmail" name="email" type="email" placeholder="admin@aidrophonics.local" required />
+          </div>
+          <div class="form-group password-group">
+            <label for="loginPassword">Password</label>
+            <div class="password-wrapper">
+              <input id="loginPassword" name="password" type="password" placeholder="Enter your password" required />
+              <button type="button" id="passwordToggle" class="password-toggle" aria-label="Toggle password visibility">
+                <i class="bi bi-eye"></i>
+              </button>
+            </div>
+          </div>
+          <div id="loginError" class="error-message" aria-live="polite"></div>
+          <button type="submit" class="btn btn-success btn-block">Sign in</button>
+        </form>
+      </div>
+    </div>
+    <div id="toast" class="toast-message toast-hidden" role="alert" aria-live="assertive" aria-atomic="true"></div>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
